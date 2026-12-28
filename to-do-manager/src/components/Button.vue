@@ -1,4 +1,5 @@
 <script setup>
+// permet de calculer une valeur réactive automatiquement lorsque ses dépendances changent
 import { computed } from 'vue'
 
 const props = defineProps({

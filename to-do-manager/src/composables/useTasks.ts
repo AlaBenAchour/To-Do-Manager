@@ -1,18 +1,9 @@
-
 import { ref, watch } from 'vue'
 import type { Task } from '../types/task'
 import { Status } from '../types/task'
+import type { TaskPayload, UpdateTaskPayload } from '../types/task'
 
 const STORAGE_KEY = 'code2work-tasks'
-
-type TaskPayload = {
-  title: string
-  status: Status
-}
-
-type UpdateTaskPayload = TaskPayload & {
-  id: number | string
-}
 
 // Vérifier les données récupérées
 function isValidTask(value: unknown): value is Task {

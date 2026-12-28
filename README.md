@@ -1,93 +1,255 @@
-# Groupe de benach_a 1085643
+# Code2Work – To-Do Manager
 
+## 1. Project Description
 
+**To-Do Manager** is a task management web application developed as part of the ETNA frontend development project.
 
-## Getting started
+The application was created for **Code2Work**, a startup that aims to help students and work-study employees organize their daily tasks, projects, and learning activities.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The main goal of this project is to provide a simple, intuitive, and responsive interface that allows users to manage their tasks efficiently.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Users can create tasks, view their task list, update task statuses, edit task titles, and delete tasks.
 
-## Add your files
+The application also uses the browser's localStorage to save tasks locally and keep them available after refreshing the page.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 2. Features
 
+### Required Features
+
+- **Create Tasks:** Add new tasks using a form.
+- **Display Tasks:** View all tasks with their titles and statuses.
+- **Delete Tasks:** Remove tasks from the list.
+- **Update Status:** Change a task's status between:
+  - To do
+  - In progress
+  - Done
+- **Persistent Storage:** Save tasks automatically using localStorage.
+- **Header and Footer:** Provide a consistent application layout.
+
+### Additional Features
+
+- **Edit Tasks:** Modify an existing task's title.
+- **Filter Tasks:** Display tasks according to their status:
+  - All
+  - To do
+  - In progress
+  - Done
+- **Dark Mode:** Switch between light and dark themes.
+- **Form Validation:** Prevent empty task titles and display error messages.
+- **Responsive Design:** Provide a clear interface on different screen sizes.
+- **Accessibility:** Use accessible labels and ARIA attributes.
+
+## 3. Technologies Used
+
+The project was developed using the following technologies:
+
+| Technology | Description |
+|---|---|
+| Vue.js 3 | JavaScript framework for building user interfaces |
+| TypeScript | Provides static typing and better code reliability |
+| Vite | Development server and build tool |
+| HTML5 | Application structure |
+| Tailwind CSS | Utility-first CSS framework for styling |
+| localStorage | Browser-based local data storage |
+| ESLint | Code quality and error checking |
+| Prettier | Automatic code formatting |
+| Git | Version control |
+
+### Vue.js Concepts
+
+This project uses several Vue.js concepts:
+
+- `ref()` – Creates reactive references.
+- `reactive()` – Creates reactive objects.
+- `computed()` – Calculates reactive values.
+- `watch()` – Observes changes in reactive data.
+- `v-model` – Synchronizes form inputs with data.
+- `v-for` – Iterates over task lists.
+- `v-if` – Conditionally displays elements.
+- Components – Organizes the application into reusable parts.
+- Props and Emits – Allow communication between components.
+
+### TypeScript
+
+The application uses TypeScript interfaces and enums to ensure consistent data structures.
+
+Example:
+
+```typescript
+export enum Status {
+  TODO = 'to do',
+  IN_PROGRESS = 'in progress',
+  DONE = 'done'
+}
+
+export interface Task {
+  id: number | string
+  title: string
+  status: Status
+}
 ```
-cd existing_repo
-git remote add origin https://rendu-git.etna-alternance.net/module-10592/activity-57656/group-1085643.git
-git branch -M main
-git push -uf origin main
+
+## 4. Project Structure
+
+The project follows a modular Vue.js architecture.
+
+```text
+to-do-manager/
+│
+├── public/
+│   └── favicon.ico
+│
+├── src/
+│   ├── components/
+│   │   ├── Header.vue
+│   │   ├── Footer.vue
+│   │   ├── TaskForm.vue
+│   │   ├── TaskList.vue
+│   │   └── TaskItem.vue
+│   │
+│   ├── composables/
+│   │   ├── useTasks.ts
+│   │   └── useDarkMode.ts
+│   │
+│   ├── types/
+│   │   └── task.ts
+│   │
+│   ├── App.vue
+│   └── main.ts
+│
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
-## Integrate with your tools
+### Main Components
 
-* [Set up project integrations](https://rendu-git.etna-alternance.net/module-10592/activity-57656/group-1085643/-/settings/integrations)
+| File | Responsibility |
+|---|---|
+| `App.vue` | Main application component |
+| `Header.vue` | Displays the application header and theme button |
+| `Footer.vue` | Displays the application footer |
+| `TaskForm.vue` | Handles task creation and editing |
+| `TaskList.vue` | Displays and filters the task list |
+| `TaskItem.vue` | Displays an individual task and its actions |
+| `useTasks.ts` | Manages tasks and localStorage persistence |
+| `useDarkMode.ts` | Manages the light and dark themes |
+| `task.ts` | Defines the Task interface and Status enum |
 
-## Collaborate with your team
+## 5. Installation
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Prerequisites
 
-## Test and Deploy
+Before installing the project, make sure you have the following tools installed:
 
-Use the built-in continuous integration in GitLab.
+- Node.js
+- npm
+- Git
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### Clone the Repository
 
-***
+Clone the project repository:
 
-# Editing this README
+```bash
+git clone <repository-url>
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Navigate to the project directory:
 
-## Suggestions for a good README
+```bash
+cd to-do-manager
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Install Dependencies
 
-## Name
-Choose a self-explaining name for your project.
+Install all required dependencies:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+npm install
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 6. Run the Project
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Start the development server:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```bash
+npm run dev
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Once the server has started, open the local URL displayed in your terminal.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+By default, Vite usually provides:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+```text
+http://localhost:5173
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+The application will be available in your web browser.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 7. Build for Production
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+To generate an optimized production version of the application, run:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+npm run build
+```
 
-## License
-For open source projects, say how it is licensed.
+The generated files will be available in the `dist/` directory.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## 8. Data Persistence
+
+The application uses the browser's **localStorage** to store tasks.
+
+No external API or database is required.
+
+Tasks are saved locally whenever they are created, updated, or deleted.
+
+When the application is opened again or the page is refreshed, previously saved tasks are retrieved from localStorage.
+
+This ensures data persistence without requiring a backend server.
+
+## 9. Code Quality
+
+The project uses ESLint and Prettier to maintain clean, consistent, and readable code.
+
+To check the code with ESLint:
+
+```bash
+npm run lint
+```
+
+To format the project with Prettier, if the corresponding script is configured:
+
+```bash
+npx prettier --write .
+```
+
+## 10. Author
+
+**Author:** [Your Name]
+
+**School:** ETNA
+
+**Project:** Code2Work – To-Do Manager
+
+**Module:** Vue.js 3 & TypeScript
+
+**Environment:** Debian Linux
+
+**Duration:** 3.5 days
+
+**Project Type:** Individual Project
+
+---
+
+*Developed as part of the ETNA frontend development curriculum.*

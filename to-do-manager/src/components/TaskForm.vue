@@ -1,11 +1,8 @@
-
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-
 import Input from './Input.vue'
 import Dropdown from './Dropdown.vue'
 import Button from './Button.vue'
-
 import type { Task } from '../types/task'
 import { Status } from '../types/task'
 

@@ -3,8 +3,8 @@ import { ref, computed } from 'vue'
 import TaskItem from './TaskItem.vue'
 import type { Task } from '../types/task'
 import { Status } from '../types/task'
+import type { Filter } from '../types/task'
 
-type Filter = 'all' | Status
 
 const props = defineProps<{
   tasks: Task[]

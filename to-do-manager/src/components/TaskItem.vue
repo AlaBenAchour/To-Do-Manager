@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Task } from '../types/task'
@@ -30,8 +29,8 @@ const statusStyles: Record<Status, string> = {
   [Status.DONE]:
     'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
 }
-
 const isDone = computed(() => props.task.status === Status.DONE)
+
 </script>
 
 <template>

@@ -1,22 +1,16 @@
 
 <script setup lang="ts">
 import {
-  ref,
-  computed,
-  watch,
-  nextTick,
-  onMounted,
-  onBeforeUnmount,
-  useId,
+  ref, // Créer une valeur réactive
+  computed, // Calcule automatique de valeur reactive
+  watch, // Surveiller un changement
+  nextTick, // Attendre la mise à jour du DOM
+  onMounted, // Exécuter du code après l'affichage du composant
+  onBeforeUnmount, // Exécuter du code avant la destruction du composant
+  useId, // Générer un identifiant unique
 } from 'vue'
+import type { DropdownOption, Option } from '@/types/task'
 
-interface DropdownOption {
-  label: string
-  value: string | number
-  disabled?: boolean
-}
-
-type Option = string | DropdownOption
 
 const props = defineProps<{
   options: Option[]
@@ -26,8 +20,7 @@ const props = defineProps<{
   disabled?: boolean
 }>()
 
-const model = defineModel<string | number>()
-
+const model = defineModel<string | number>() // synchroniser une valeur entre parent et enfant
 const id = useId()
 const root = ref<HTMLElement | null>(null)
 const list = ref<HTMLElement | null>(null)
@@ -75,7 +68,7 @@ function select(item?: DropdownOption) {
   model.value = item.value
   close()
 }
-
+// naviguer entre les options
 function move(step: number) {
   const enabled = enabledItems.value
 
@@ -97,7 +90,7 @@ function move(step: number) {
     activeIndex.value = nextItem.index
   }
 }
-
+// gérer le clavier
 function onKeydown(event: KeyboardEvent) {
   if (!open.value) {
     if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
@@ -130,7 +123,7 @@ function onClickOutside(event: MouseEvent) {
     close()
   }
 }
-
+// surveiller les changements
 watch(activeIndex, async (index) => {
   await nextTick()
 
